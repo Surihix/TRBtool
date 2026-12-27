@@ -1,5 +1,4 @@
-﻿using IMGBlibrary.Support;
-using System;
+﻿using System;
 using System.IO;
 
 namespace TRBtool.Support
@@ -25,22 +24,6 @@ namespace TRBtool.Support
             {
                 File.Delete(fileToDelete);
             }
-        }
-
-        public static IMGBFlags.Platforms GetPlatform(string trbFileName)
-        {
-            var platform = IMGBFlags.Platforms.win32;
-
-            if (trbFileName.EndsWith("ps3.trb"))
-            {
-                platform = IMGBFlags.Platforms.ps3;
-            }
-            else if (trbFileName.EndsWith("x360.trb"))
-            {
-                platform = IMGBFlags.Platforms.x360;
-            }
-
-            return platform;
         }
     }
 }

@@ -41,8 +41,6 @@ namespace TRBtool.Repack
                 File.Move(outIMGBfile, oldIMGBfile);
             }
 
-            var platform = SharedMethods.GetPlatform(outTRBfileName);
-
             Console.WriteLine("");
 
             var trbPackData = TRBTxtHelpers.GetTRBPackDataFromTxts(inExtractedTRBdir);
@@ -141,7 +139,7 @@ namespace TRBtool.Repack
                             if (Directory.Exists(extractedIMGBdir))
                             {
                                 Console.WriteLine("Detected Image header file");
-                                IMGBRepack2.RepackIMGBType2(currentFile, outIMGBfile, extractedIMGBdir, platform);
+                                IMGBRepack2.RepackIMGBType2(currentFile, outIMGBfile, extractedIMGBdir);
                             }
                         }
 
@@ -189,6 +187,8 @@ namespace TRBtool.Repack
             Console.WriteLine("Assembled final TRB file");
             Console.WriteLine("");
             Console.WriteLine("");
+
+            IMGBLibraryHandler.EndCurrentLibrarySession();
 
             Console.WriteLine("Finished repacking files to " + "\"" + Path.GetFileName(outTRBfile) + "\"");
         }

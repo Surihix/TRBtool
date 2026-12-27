@@ -15,8 +15,6 @@ namespace TRBtool.Unpack
             var inTRBfileName = Path.GetFileName(inTRBfile);
             var extractTRBdir = Path.Combine(inTRBfileDir, "_" + inTRBfileName);
 
-            var platform = SharedMethods.GetPlatform(inTRBfileName);
-
             DeleteDirIfExists(extractTRBdir);
 
             var inIMGBfileName = Path.GetFileNameWithoutExtension(inTRBfile) + ".imgb";
@@ -122,7 +120,7 @@ namespace TRBtool.Unpack
                             }
 
                             Console.WriteLine("Detected Image header file");
-                            IMGBUnpack.UnpackIMGB(currentFile, inTRBimgbFile, extractIMGBdir, platform, true);
+                            IMGBUnpack.UnpackIMGB(currentFile, inTRBimgbFile, extractIMGBdir, true);
                             Console.WriteLine("");
                         }
                     }
@@ -142,6 +140,8 @@ namespace TRBtool.Unpack
                     resourceInfoStream.WriteLine($"Index = {trbResourceInfoTable[i].ResourceIndex} | Type = {trbResourceInfoTable[i].ResourceType}");
                 }
             }
+
+            IMGBLibraryHandler.EndCurrentLibrarySession();
 
             Console.WriteLine("");
             Console.WriteLine("Finished unpacking file " + "\"" + Path.GetFileName(inTRBfile) + "\"");

@@ -32,7 +32,7 @@ namespace TRBtool
                         var hashArray = dllHash.ComputeHash(dllStream);
                         var computedHash = BitConverter.ToString(hashArray).Replace("-", "").ToLower();
 
-                        if (computedHash != "285847a4f1515bca78d7ab0b7d78c0042acb4c92f3a651046ff9d7bef9101265")
+                        if (computedHash != "64600c4fee248477227a44a34bd0b03805ebcd98b9710958e36913c02be9554a")
                         {
                             SharedMethods.ErrorExit("Error: 'IMGBlibrary.dll' file is corrupt. please check if the dll file is valid.");
                         }
